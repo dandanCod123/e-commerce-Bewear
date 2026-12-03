@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import ProductList from "@/components/common/product-list";
 import Footer from "@/components/common/footer";
 import ProductActions from "./components/product-actions";
+import AddToCartButton from "./components/add-to-cart-button";
 
 interface ProductPageProps {
   params: {
@@ -73,10 +74,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
         <ProductActions productVariantId={productVariants.id} />
 
         <div className="flex flex-col space-y-4 px-5 pt-5">
-          <Button className="rounded-full" variant="outline">
-            Adiconar a Sacola
-          </Button>
-          <Button className="rounded-full">Comprar Agora</Button>
+          <AddToCartButton productVariantId={productVariants.id} quantity={1} />
         </div>
 
         <div className="px-5">
